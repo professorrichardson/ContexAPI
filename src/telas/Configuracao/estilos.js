@@ -1,7 +1,9 @@
 import { StyleSheet } from 'react-native';
-import { tema } from '../../estilosGlobais';
 
-export const estilo = StyleSheet.create({
+// mude para estilos pois poden ser varios agora
+// coloque uma arrow e fecha no final passa como propiedade o tema dentro dos parenteses do estilos
+export const estilos = (tema)=>{
+  return StyleSheet.create({
     container: {
       flex: 1,
       backgroundColor: tema.fundo,
@@ -27,3 +29,4 @@ export const estilo = StyleSheet.create({
       justifyContent: 'center',
     },
   });
+}

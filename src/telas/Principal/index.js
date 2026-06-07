@@ -1,22 +1,25 @@
 import { Text, View, FlatList, StatusBar, TouchableOpacity } from 'react-native';
 import { Produto } from '../../componentes/Produto';
 import { produtos } from './produtos';
-import { estilo } from './estilos';
+//arrumar o nome
+import { estilos } from './estilos';
 import { Feather } from 'react-native-vector-icons'
 import MaterialCommunityIcons from 'react-native-vector-icons/Feather';
-// imports para nome 
-import { useContext } from 'react';
-import { GlobalContext } from '../../componentes/contexts/GlobalContext';
-
+import {useContext} from 'react'
+import { TemaContext } from '../../componentes/contexts/TemaContext';
 
 export default function Principal({navigation}) {
   const ultimosVistos = []
-const {nome,nomed} = useContext(GlobalContext)
+  // tema
+  const {temaEscolhido}= useContext(TemaContext);
+  // passar o valor 
+  const estilo = estilos(temaEscolhido);
+
   return (
     <View style={estilo.container}>
       <StatusBar />
       <View style={estilo.tituloArea}>
-        <Text style={estilo.titulo}>Olá, {nomed}</Text>
+        <Text style={estilo.titulo}>Olá,NOME</Text>
         <View style={estilo.carrinhoArea}>
           <TouchableOpacity onPress={() => {}}>
             <Feather name="shopping-cart" size={30} color="#fff" style={estilo.carrinhoIcon} />

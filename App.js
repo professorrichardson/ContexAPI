@@ -1,11 +1,11 @@
 import Rotas from "./src/rotas";
-import { InfoProvider } from "./src/componentes/contexts/GlobalContext";
+import { TemaProvider } from "./src/componentes/contexts/TemaContext";
 export default function App() {
   return (
-    <InfoProvider>
+    <TemaProvider>
       <Rotas />
-    </InfoProvider>
+    </TemaProvider>
 
   );
 }
-// Importar o InfoProvider para colocar em volta da aplicação inteira.
+// Importar o TemaProvider para colocar em volta da aplicação inteira.
