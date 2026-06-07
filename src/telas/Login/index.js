@@ -1,15 +1,21 @@
 import { useState } from "react";
 import { Text, View, TextInput, TouchableOpacity, StatusBar } from 'react-native';
 import { estilo } from './estilos';
+//para os testes
+import { useContext } from "react";
+import { GlobalContext } from "../../componentes/contexts/GlobalContext";
 
 export default function Login({ navigation }) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  // pegar a variavel só para teste
+  const {valor,nomed,setNomed}= useContext(GlobalContext);
 
   return (
     <View style={estilo.container}>
-      <StatusBar />
-      <Text style={estilo.titulo}>Login</Text>
+      <StatusBar />             
+                  {/*Colocar aqui o valor */}
+      <Text style={estilo.titulo}>Login = {valor}</Text>
 
       <View style={estilo.inputArea}>
         <TextInput
@@ -17,8 +23,8 @@ export default function Login({ navigation }) {
           placeholder="Email"
           placeholderTextColor="#999"
           autoCapitalize="none"
-          value={email}
-          onChangeText={setEmail}
+          value={nomed}
+          onChangeText={setNomed}
         />
         <TextInput
           style={estilo.input}
