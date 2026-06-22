@@ -1,13 +1,20 @@
+import { useContext } from "react";
 import { Text, View, FlatList, StatusBar, TouchableOpacity } from 'react-native';
 import { Produto } from '../../componentes/Produto';
 import { produtos } from './produtos';
-import { estilo } from './estilos';
+import { estilos } from './estilos';
+// importar o context
+import { TemaContext } from "../../context/TemaContext";
 import { Feather } from 'react-native-vector-icons'
 import MaterialCommunityIcons from 'react-native-vector-icons/Feather';
 
 
 export default function Principal({navigation}) {
   const ultimosVistos = []
+    // Trazer o tema
+    const {temaEscolhido}=useContext(TemaContext);
+    //passar qual e o valor dot tema
+    const estilo = estilos(temaEscolhido);
 
   return (
     <View style={estilo.container}>
